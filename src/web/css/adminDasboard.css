@@ -1,0 +1,44 @@
+/* Base customization */
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-800;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .animate-modalSlide {
+    animation: modalSlide 0.3s ease;
+  }
+  
+  .animate-spin-slow {
+    animation: spin 1s linear infinite;
+  }
+  
+  .animate-slideDown {
+    animation: slideDown 0.3s ease;
+  }
+}
+
+/* Custom keyframes */
+@keyframes modalSlide {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
