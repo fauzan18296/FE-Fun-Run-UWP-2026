@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function Header() {
+export default function HeaderRegistration() {
   const [countdown, setCountdown] = useState("");
 
   useEffect(() => {

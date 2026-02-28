@@ -17,11 +17,31 @@ const RegistrationsTable = ({
   ];
 
   if (data.length === 0) {
-    return (
-      <div className="text-center py-16 text-gray-500">
+    return ( 
+      <>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 pb-4 border-b border-gray-100">
+        <h3 className="text-xl text-primary font-semibold mb-3 sm:mb-0">Pendaftaran Terbaru</h3>
+        <div className="flex gap-2">
+          {filters.map(filter => (
+            <button
+              key={filter.value}
+              onClick={() => onFilterChange(filter.value)}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer ${
+                currentFilter === filter.value
+                  ? 'bg-gray-400 text-white'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+      </div>
+        <div className="text-center py-16 text-gray-500">
         <Icon icon="inbox" size={64} className="mx-auto mb-4 text-gray-300" />
         <p className="text-lg">Tidak ada data pendaftaran</p>
       </div>
+      </>
     );
   }
 

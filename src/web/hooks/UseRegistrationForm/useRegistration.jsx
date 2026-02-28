@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { transactionQris } from '../../services/PaymentGatewayService/paymentGateway.service'
 
 // Helper: initialize localStorage defaults
 export function initializeStorage() {
@@ -54,6 +55,7 @@ function saveRegistration(data) {
 export function useRegistration() {
   const [totalParticipants, setTotalParticipants] = useState(0);
   const [dailyRegistrants, setDailyRegistrants] = useState(0);
+  const [alertTransaction, setAlertTransaction] = useState("")
 
   const refreshCounters = () => {
     setTotalParticipants(parseInt(localStorage.getItem("totalParticipants") || "0"));
@@ -68,30 +70,30 @@ export function useRegistration() {
   const handleSubmit = (formData, formElement) => {
     const savedData = saveRegistration(formData);
 
-    // Trigger QRIS payment (Midtrans Snap)
-    async function transactionQris() {
-      const endpointUrlPayment = "http://localhost:4000/api/create-payment";
-      const res = await fetch(endpointUrlPayment, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          order_id: `ORDER-${Date.now()}`,
-          amount: savedData.amount,
-        }),
-      });
-      if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-      return res.json();
-    }
+    const dataStorage = savedData || []
 
-    transactionQris()
-      .then((res) => {
+    // Trigger QRIS payment (Midtrans Snap)
+    transactionQris(savedData.name, savedData.email, savedData.phone, '10k')
+    .then(res => {
+      console.log(res);
         window.snap?.pay(res.token, {
-          onSuccess: (result) => console.log("success", result),
-          onPending: (result) => console.log("pending", result),
+          onSuccess: (result) => {
+            setAlertTransaction({
+              message: `${dataStorage.name} berhasil melakukan pembayaran!!`,
+              type: "success"
+            })
+          },
+          onPending: (result) =>{
+            setAlertTransaction({
+              message: `${dataStorage.name} pembayaran sedang ditunda!!`,
+              type: "pending"
+            });
+          },
           onError: (result) => console.log("error", result),
         });
       })
       .catch((err) => console.error("QRIS error:", err.message));
+      
 
     // Confirmation alert
     const confirmationMessage = `
@@ -127,5 +129,5 @@ Simpan informasi ini sebagai bukti pendaftaran.
     refreshCounters();
   };
 
-  return { totalParticipants, dailyRegistrants, handleSubmit };
+  return { totalParticipants, dailyRegistrants, handleSubmit, alertTransaction };
 }

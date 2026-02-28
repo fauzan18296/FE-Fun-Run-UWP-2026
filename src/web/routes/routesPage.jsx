@@ -1,6 +1,8 @@
 import { createBrowserRouter, Navigate } from "react-router";
-import LandingPage from '../pages/LandingPage/landingPage'
+import RegistrationPage  from '@/web/pages/RegistrationPage/registrationPage'
 import { RouterProvider } from "react-router/dom";
+import Home from '@/web/pages/Home/home'
+
 
 
 const ProtectedRoute = ({ children }) => {
@@ -48,10 +50,14 @@ const PublicRoute = ({ children }) => {
   return children;
 };
 
-  export const router = createBrowserRouter([
+  const route = createBrowserRouter([
   {
     path: "/",
-    element: <LandingPage />
+    element: <Home />
+  },
+  {
+    path: "/registration",
+    element: <RegistrationPage />
   },
   {
     path: "/login",
@@ -81,6 +87,6 @@ const PublicRoute = ({ children }) => {
   },
 ]);
 
-  export const RoutePages = ({ routes }) => {
-    return <RouterProvider router={routes} />
+  export const RoutePages = () => {
+    return <RouterProvider router={route} />
 }

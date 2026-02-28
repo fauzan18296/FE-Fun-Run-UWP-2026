@@ -151,19 +151,11 @@ npm run dev
 
 ## 🔐 Configuration
 This is very important because **configuration** relates to **env(environment)**, this **configuration** contains among others:
-- **PORT**
-- **USERNAME DATABASE**
-- **HOSTNAME DATABASE**
-- **PASSWORD DATABASE**
-- **DATABASE NAME**
-- **MIDTRANS CLIEN KEY**
-- **MIDTRANS SERVER KEY**
+- **VITE_API_URL**
 - etc.
 
 Example:
 
 ```
-PORT=4000
-MIDTRANS_CLIENT_KEY="YOUR_CLIENT_SERVER" # ? This client key from midtrans payment gateway in production status or sandbox status
-MIDTRANS_SERVER_KEY="YOUR_SERVER_KEY" # ? This server key from midtrans payment gateway  in production status or sandbox status
+VITE_API_URL="Your API url"
 ```

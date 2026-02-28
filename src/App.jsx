@@ -1,9 +1,6 @@
-import { RoutePages, router } from './web/routes/routesPage'
+import { RoutePages } from '@/web/routes/routesPage'
+
 
 export default function App() {
-  return (
-    <>
-    <RoutePages routes={router} />
-    </>
-  );
+  return <RoutePages />
 }

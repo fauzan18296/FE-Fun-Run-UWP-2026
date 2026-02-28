@@ -74,7 +74,7 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-dvh bg-gray-50">
       <Sidebar currentUser={currentUser} onLogout={logout} />
       
       <main className="flex-1 ml-64 p-5 transition-all duration-300">

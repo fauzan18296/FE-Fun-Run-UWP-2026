@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="text-center text-white py-6 mt-10 border-t border-white/10">
+    <footer className="text-center w-full bg-black/40 text-white py-6 mt-10 border-t border-white/10 rounded-t-lg">
       <p className="mb-1">&copy; 2026 Fun Run 10K. Hak Cipta Dilindungi.</p>
       <p className="mb-4 text-sm text-white/80">
         Untuk informasi lebih lanjut, hubungi: @uwpFunrun | 0895-3636-35300
